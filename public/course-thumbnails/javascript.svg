@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" rx="28" fill="#F2F1FF"/>
+  <circle cx="640" cy="68" r="160" fill="#E4E0FF"/>
+  <circle cx="148" cy="360" r="150" fill="#E9E6FF"/>
+  <rect x="260" y="82" width="280" height="256" rx="28" fill="#6558D3"/>
+  <path d="M322 141h156v136H322z" fill="#fff" fill-opacity=".12"/>
+  <text x="400" y="229" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="80" font-weight="700">JS</text>
+  <path d="M348 290h104" stroke="#fff" stroke-linecap="round" stroke-width="8" opacity=".65"/>
+</svg>
