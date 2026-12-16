@@ -1,14 +1,16 @@
-import { Award, BookOpen, LayoutDashboard, Settings, Shield, Users, ClipboardList } from 'lucide-react'
+import { Activity, Award, BookOpen, ClipboardList, LayoutDashboard, Settings, Shield, Users } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 
 export default function Sidebar({ admin = false, close }) {
   const { t } = useLanguage()
   const links = admin ? [
-    ['/admin', LayoutDashboard, t('adminOverview')], ['/admin/courses', BookOpen, t('manageCourses')],
-    ['/admin/lessons', ClipboardList, t('manageLessons')], ['/admin/students', Users, t('manageStudents')],
+    ['/admin', LayoutDashboard, t('adminOverview')], ['/admin/users', Users, t('manageUsers')],
+    ['/admin/activity', Activity, t('userActivity')], ['/admin/students', Users, t('manageStudents')],
+    ['/admin/courses', BookOpen, t('manageCourses')], ['/admin/lessons', ClipboardList, t('manageLessons')],
     ['/admin/quizzes', ClipboardList, t('manageQuizzes')], ['/admin/results', ClipboardList, t('examResults')],
-    ['/admin/certificates', Award, t('certificateRequests')],
+    ['/admin/certificate-requests', Award, t('certificateRequests')],
+    ['/admin/certificates', Shield, t('issuedCertificates')], ['/admin/settings', Settings, t('settings')],
   ] : [
     ['/dashboard', LayoutDashboard, t('dashboard')], ['/courses', BookOpen, t('navCourses')],
     ['/certificates', Award, t('myCertificates')], ['/verify-certificate', Shield, t('verifyCertificate')],

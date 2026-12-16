@@ -6,9 +6,32 @@ export default function ProtectedRoute({ admin = false }) {
   const { user, profile, loading, configured } = useAuth()
   const { t } = useLanguage()
   const location = useLocation()
-  if (loading) return <div className="route-loading">{t('loading')}</div>
-  if (!configured) return <Navigate to="/login" state={{ from: location }} replace />
-  if (!user) return <Navigate to="/login" state={{ from: location }} replace />
-  if (admin && profile?.role !== 'admin') return <Navigate to="/dashboard" replace />
+
+  if (!configured) {
+    return <Navigate to="/login" state={{ from: location }} replace />
+  }
+
+  // Tegereza ko session/auth irangiza gupakirwa mbere yo gusuzuma
+  if (loading) {
+    return <div className="route-loading">{t('loading')}</div>
+  }
+
+  // Niba atinjiye (cyangwa nta user session ihari), wohereze kuri login
+  if (!user) {
+    return <Navigate to="/login" state={{ from: location }} replace />
+  }
+
+  // Niba paji isaba uburenganzira bwa Admin
+  if (admin) {
+    const normalizedRole = profile?.role?.toString().trim().toLowerCase()
+    const isValidAdmin =
+      normalizedRole === 'admin' &&
+      (!profile?.id || profile.id === user.id)
+
+    if (!isValidAdmin) {
+      return <Navigate to="/dashboard" replace />
+    }
+  }
+
   return <Outlet />
 }
